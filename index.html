@@ -195,6 +195,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 @keyframes ctxin{0%{opacity:0;transform:scale(.8)}60%{transform:scale(1.03)}100%{opacity:1}}
 #ctx button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:15px;font-size:14.5px;font-weight:500;text-align:start}#ctx button:active{background:var(--sf2)}#ctx button svg{font-size:20px;color:var(--acc)}#ctx button.rd,#ctx button.rd svg{color:var(--red)}
 #toast{position:fixed;left:50%;bottom:calc(var(--bot) + 92px);transform:translate(-50%,16px);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:99;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}#toast.show{opacity:1;transform:translate(-50%,0)}
+html[dir=ltr] .arr{display:inline-block;transform:scaleX(-1)}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}}.view.in{animation:vin .35s cubic-bezier(.3,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
 </style>
@@ -642,7 +643,7 @@ function overlapWarnHTML(list){return list.length?'<div class="warn">'+gi('warn'
 function openQuick(F){
   const r=openSheet(('<div class="sht"><button class="btn" id="q_c">'+T('لغو')+'</button><b>'+T('تسک جدید')+'</b><button class="btn" id="q_m">'+T('گزینه‌های بیشتر')+'</button></div>')
    +('<div class="fld"><button class="ci" id="q_i" aria-label="'+T('آیکون')+'"></button><input id="q_t" maxlength="120" placeholder="'+T('عنوان تسک…')+'" enterkeyhint="done"></div>')
-   +'<div class="grp"><div class="gr"><button class="l" id="q_d" style="gap:11px">'+gi('cal')+'<span id="q_dv"></span></button><div style="display:flex;gap:6px;align-items:center"><button class="gr-chip" id="q_s"></button><span style="color:var(--tx2)">←</span><button class="gr-chip" id="q_e"></button></div></div></div>'
+   +'<div class="grp"><div class="gr"><button class="l" id="q_d" style="gap:11px">'+gi('cal')+'<span id="q_dv"></span></button><div style="display:flex;gap:6px;align-items:center"><button class="gr-chip" id="q_s"></button><span class="arr" style="color:var(--tx2)">←</span><button class="gr-chip" id="q_e"></button></div></div></div>'
    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none"><div class="sw sm" id="q_col"></div><span class="en" id="q_dur" style="font-size:13px;font-weight:700;color:var(--tx2)"></span></div>'
    +('<div id="q_w"></div><div class="err" id="q_err" hidden></div><button class="btn pr w" id="q_ok">'+T('افزودن')+'</button>'));
   const s=r.s;
